@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Mis clases">
+  <defs>
+    <linearGradient id="bgm" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#16806d"/>
+      <stop offset="0.55" stop-color="#0d5f52"/>
+      <stop offset="1" stop-color="#073e36"/>
+    </linearGradient>
+    <linearGradient id="paperm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffdf7"/>
+      <stop offset="1" stop-color="#f6eddd"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bgm)"/>
+  <circle cx="430" cy="82" r="144" fill="#7cf0d2" opacity="0.16"/>
+  <circle cx="84" cy="448" r="160" fill="#f4c76b" opacity="0.13"/>
+  <ellipse cx="256" cy="415" rx="148" ry="26" fill="#021d18" opacity="0.22"/>
+  <rect x="128" y="140" width="256" height="248" rx="48" fill="url(#paperm)"/>
+  <path d="M128 190c0-28 22-50 50-50h156c28 0 50 22 50 50v32H128z" fill="#0b5c4e"/>
+  <rect x="190" y="112" width="23" height="72" rx="11.5" fill="#fff9ec"/>
+  <rect x="299" y="112" width="23" height="72" rx="11.5" fill="#fff9ec"/>
+  <rect x="164" y="246" width="56" height="8" rx="4" fill="#d9c9ad" opacity="0.8"/>
+  <rect x="164" y="276" width="36" height="8" rx="4" fill="#d9c9ad" opacity="0.55"/>
+  <text x="282" y="348" font-family="Segoe UI, Arial, sans-serif" font-size="154" font-weight="700" fill="#0b5c4e" text-anchor="middle">€</text>
+  <circle cx="359" cy="361" r="33" fill="#f2c464"/>
+  <path d="m345 361 10 10 20-21" fill="none" stroke="#5b4512" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mis clases · Control de clases particulares</title>
+  <meta name="description" content="Controla las clases particulares de cada alumno: horas, importes y pagos. Funciona en tu dispositivo y, si quieres, se sincroniza con Firebase.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f1e8">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d1412">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Mis clases">
+  <link rel="stylesheet" href="styles.css">
+  <script src="firebase-config.js" defer></script>
+  <script src="vendor/firebase/firebase-app-compat.js" defer></script>
+  <script src="vendor/firebase/firebase-auth-compat.js" defer></script>
+  <script src="vendor/firebase/firebase-firestore-compat.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-book" viewBox="0 0 24 24">
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+    </symbol>
+    <symbol id="i-users" viewBox="0 0 24 24">
+      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+      <circle cx="9" cy="7" r="4"/>
+      <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+      <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+    </symbol>
+    <symbol id="i-database" viewBox="0 0 24 24">
+      <ellipse cx="12" cy="5" rx="9" ry="3"/>
+      <path d="M3 5v6c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/>
+      <path d="M3 11v6c0 1.66 4.03 3 9 3s9-1.34 9-3v-6"/>
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24">
+      <path d="M12 5v14"/><path d="M5 12h14"/>
+    </symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24">
+      <path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>
+    </symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24">
+      <path d="M12 20h9"/>
+      <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+    </symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24">
+      <path d="M3 6h18"/>
+      <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/>
+      <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+      <path d="M10 11v6"/><path d="M14 11v6"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.4 2.4 4.8-5"/>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 24 24">
+      <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+    </symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24">
+      <rect x="3" y="4" width="18" height="17" rx="2"/>
+      <path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/>
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 24 24">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+      <path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>
+    </symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+      <path d="m17 8-5-5-5 5"/><path d="M12 3v12"/>
+    </symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24">
+      <path d="m21.73 18-8-14a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
+      <path d="M12 9v4"/><path d="M12 17h.01"/>
+    </symbol>
+    <symbol id="i-info" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/>
+    </symbol>
+    <symbol id="i-smartphone" viewBox="0 0 24 24">
+      <rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/>
+    </symbol>
+    <symbol id="i-euro" viewBox="0 0 24 24">
+      <path d="M17.5 6.5A6.5 6.5 0 0 0 7 12a6.5 6.5 0 0 0 10.5 5.5"/>
+      <path d="M4 10h9"/><path d="M4 14h8"/>
+    </symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24">
+      <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+    </symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24">
+      <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+      <path d="M3 3v5h5"/>
+      <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+      <path d="M16 16h5v5"/>
+    </symbol>
+    <symbol id="i-log-out" viewBox="0 0 24 24">
+      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+      <path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>
+    </symbol>
+  </svg>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand" aria-label="Mis clases particulares">
+        <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#i-book"></use></svg></span>
+        <span class="brand-text">
+          <span class="brand-name">Mis clases</span>
+          <span class="brand-sub">Particulares</span>
+        </span>
+      </div>
+      <div class="topbar-actions">
+        <button class="topbar-button" type="button" data-action="manage-students" aria-label="Gestionar alumnos">
+          <svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg>
+          <span>Alumnos</span>
+        </button>
+        <button class="topbar-button" type="button" data-action="open-data" aria-label="Datos y copias de seguridad">
+          <svg class="icon" aria-hidden="true"><use href="#i-database"></use></svg>
+          <span>Datos</span>
+        </button>
+        <button class="topbar-button topbar-button--account" type="button" id="accountButton" data-action="open-account" aria-label="Cuenta y sincronización">
+          <svg class="icon" aria-hidden="true"><use href="#i-cloud"></use></svg>
+          <span class="cloud-dot" id="cloudStatusDot" aria-hidden="true" hidden></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="content" id="mainContent">
+      <section class="month-nav" aria-label="Seleccionar mes y año">
+        <button class="month-arrow" type="button" id="prevMonthButton" aria-label="Mes anterior">
+          <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg>
+        </button>
+        <div class="month-center">
+          <span class="month-eyebrow">Resumen de</span>
+          <h1 class="month-label" id="monthLabel">Este mes</h1>
+          <button class="month-today" type="button" id="todayMonthButton" hidden>Ir al mes actual</button>
+        </div>
+        <button class="month-arrow" type="button" id="nextMonthButton" aria-label="Mes siguiente">
+          <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+        </button>
+      </section>
+
+      <section class="hero" aria-labelledby="heroLabel">
+        <span class="hero-glow hero-glow--one" aria-hidden="true"></span>
+        <span class="hero-glow hero-glow--two" aria-hidden="true"></span>
+        <div class="hero-head">
+          <span class="hero-label" id="heroLabel">Total a recibir</span>
+          <span class="hero-badge" id="monthPaymentBadge">Sin clases</span>
+        </div>
+        <p class="hero-total" id="monthTotal">0,00 €</p>
+        <div class="hero-meta">
+          <span class="hero-meta-item">
+            <svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>
+            <span id="monthHours">0 h</span>
+          </span>
+          <span class="hero-meta-separator" aria-hidden="true"></span>
+          <span class="hero-meta-item">
+            <svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg>
+            <span id="monthStudents">0 alumnos</span>
+          </span>
+        </div>
+        <div class="hero-breakdown">
+          <div class="hero-stat">
+            <span class="hero-stat-label">Pendiente de cobro</span>
+            <strong class="hero-stat-value" id="monthPending">0,00 €</strong>
+          </div>
+          <div class="hero-stat hero-stat--paid">
+            <span class="hero-stat-label">Cobrado</span>
+            <strong class="hero-stat-value" id="monthPaid">0,00 €</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="filters-section" id="filtersSection" aria-labelledby="filtersTitle">
+        <div class="filters-head">
+          <h2 class="section-title" id="filtersTitle">Filtrar por alumno</h2>
+          <span class="filters-hint" id="filtersHint"></span>
+        </div>
+        <div class="chip-scroller" id="childFilters" role="group" aria-label="Filtrar el resumen por alumno"></div>
+      </section>
+
+      <section class="summary-section" id="overviewSection" aria-labelledby="overviewTitle">
+        <div class="section-head">
+          <h2 class="section-title" id="overviewTitle">Resumen por alumno</h2>
+          <span class="section-meta" id="overviewMeta"></span>
+        </div>
+        <div class="student-list" id="childrenList"></div>
+        <p class="without-classes" id="withoutClasses" hidden></p>
+      </section>
+
+      <section class="summary-section" id="childDetailSection" aria-labelledby="detailTitle" hidden>
+        <div class="section-head">
+          <div class="detail-title-wrap">
+            <button class="back-to-all" type="button" data-action="show-all" aria-label="Ver todos los alumnos">
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
+              <span>Todos</span>
+            </button>
+            <h2 class="section-title" id="detailTitle">Clases</h2>
+          </div>
+          <span class="section-meta" id="detailMeta"></span>
+        </div>
+        <div id="detailSummary"></div>
+        <div class="class-list" id="classList"></div>
+      </section>
+    </main>
+
+    <div class="add-bar">
+      <div class="add-bar-inner">
+        <button class="btn btn-primary add-button" type="button" id="addClassButton" data-action="add-class">
+          <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+          <span>Añadir clase</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <dialog class="modal sheet" id="classDialog" aria-labelledby="classDialogTitle">
+    <span class="sheet-handle" aria-hidden="true"></span>
+    <form id="classForm" novalidate>
+      <header class="modal-header">
+        <div>
+          <p class="modal-eyebrow" id="classDialogEyebrow">Nueva clase</p>
+          <h2 class="modal-title" id="classDialogTitle">Añadir clase</h2>
+        </div>
+        <button class="icon-button modal-close" type="button" data-close aria-label="Cerrar">
+          <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+        </button>
+      </header>
+      <div class="modal-body">
+        <label class="field" for="classChild">
+          <span class="field-label">Alumno</span>
+          <span class="select-wrap">
+            <select class="input select" id="classChild" required></select>
+            <svg class="select-icon icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+          </span>
+        </label>
+        <div class="field-row">
+          <label class="field" for="classDate">
+            <span class="field-label">Fecha</span>
+            <input class="input" id="classDate" type="date" required>
+          </label>
+          <div class="field">
+            <span class="field-label" id="hoursLabel">Horas</span>
+            <div class="stepper" role="group" aria-labelledby="hoursLabel">
+              <button class="stepper-button" type="button" id="hoursMinusButton" aria-label="Quitar media hora">
+                <svg class="icon" aria-hidden="true"><use href="#i-minus"></use></svg>
+              </button>
+              <input class="stepper-input" id="classHours" type="text" inputmode="decimal" autocomplete="off" aria-label="Número de horas">
+              <button class="stepper-button" type="button" id="hoursPlusButton" aria-label="Añadir media hora">
+                <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="amount-preview" aria-live="polite">
+          <div class="amount-preview-row">
+            <span>
+              <span class="amount-preview-label">Importe de la clase</span>
+              <span class="amount-preview-rate" id="classRateNote"></span>
+            </span>
+            <strong class="amount-preview-value" id="classAmountPreview">—</strong>
+          </div>
+        </div>
+        <p class="form-error" id="classFormError" role="alert" hidden></p>
+      </div>
+      <footer class="modal-footer">
+        <button class="btn btn-ghost" type="button" data-close>Cancelar</button>
+        <button class="btn btn-primary" type="submit" id="classSubmitButton">Añadir clase</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog class="modal sheet" id="studentsDialog" aria-labelledby="studentsDialogTitle">
+    <span class="sheet-handle" aria-hidden="true"></span>
+    <header class="modal-header">
+      <div>
+        <p class="modal-eyebrow">Tus alumnos</p>
+        <h2 class="modal-title" id="studentsDialogTitle">Alumnos</h2>
+      </div>
+      <button class="icon-button modal-close" type="button" data-close aria-label="Cerrar">
+        <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+      </button>
+    </header>
+    <div class="modal-body">
+      <p class="modal-intro">Añade a cada alumno y su precio por hora. Cada clase guarda el precio que tenía al registrarse.</p>
+      <div class="manage-list" id="manageList"></div>
+      <button class="add-student-row" type="button" id="showStudentFormButton">
+        <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+        <span>Añadir alumno</span>
+      </button>
+      <form class="student-form" id="studentForm" novalidate hidden>
+        <div class="student-form-head">
+          <h3 id="studentFormTitle">Añadir alumno</h3>
+          <button class="icon-button" type="button" id="cancelStudentEditButton" aria-label="Cancelar edición">
+            <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+          </button>
+        </div>
+        <label class="field" for="studentName">
+          <span class="field-label">Nombre</span>
+          <input class="input" id="studentName" type="text" maxlength="60" autocomplete="off" placeholder="Ej. Lucía" required>
+        </label>
+        <label class="field" for="studentRate">
+          <span class="field-label">Precio por hora</span>
+          <span class="input-affix-wrap">
+            <input class="input input-with-affix" id="studentRate" type="text" inputmode="decimal" autocomplete="off" placeholder="20,00" required>
+            <span class="input-affix">€/h</span>
+          </span>
+        </label>
+        <p class="field-hint">Si cambias este precio más adelante, las clases anteriores no se modificarán.</p>
+        <p class="form-error" id="studentFormError" role="alert" hidden></p>
+        <div class="form-actions">
+          <button class="btn btn-ghost" type="button" id="cancelStudentFormButton">Cancelar</button>
+          <button class="btn btn-primary" type="submit" id="studentSubmitButton">Añadir alumno</button>
+        </div>
+      </form>
+      <p class="inline-feedback" id="studentsFeedback" role="status" hidden></p>
+    </div>
+  </dialog>
+
+  <dialog class="modal sheet" id="dataDialog" aria-labelledby="dataDialogTitle">
+    <span class="sheet-handle" aria-hidden="true"></span>
+    <header class="modal-header">
+      <div>
+        <p class="modal-eyebrow">Tus datos</p>
+        <h2 class="modal-title" id="dataDialogTitle">Copias de seguridad</h2>
+      </div>
+      <button class="icon-button modal-close" type="button" data-close aria-label="Cerrar">
+        <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+      </button>
+    </header>
+    <div class="modal-body">
+      <p class="modal-intro" id="dataIntro">Todo se guarda únicamente en este navegador. Exporta una copia de vez en cuando para no perder tus datos.</p>
+      <div class="data-actions">
+        <button class="btn btn-primary btn-full" type="button" id="exportButton">
+          <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+          <span>Exportar copia (.json)</span>
+        </button>
+        <button class="btn btn-secondary btn-full" type="button" id="importButton">
+          <svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg>
+          <span>Importar una copia</span>
+        </button>
+        <input type="file" id="importFileInput" accept=".json,application/json" hidden>
+      </div>
+      <p class="data-summary" id="dataSummary"></p>
+      <p class="inline-feedback" id="dataFeedback" role="status" hidden></p>
+      <button class="btn btn-secondary btn-full data-account-button" type="button" data-action="open-account">
+        <svg class="icon" aria-hidden="true"><use href="#i-cloud"></use></svg>
+        <span>Cuenta y sincronización</span>
+      </button>
+      <div class="data-tip">
+        <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+        <p id="dataTipText">Si borras los datos del navegador o cambias de dispositivo, necesitarás el archivo de copia para recuperar la información.</p>
+      </div>
+      <section class="install-section" id="installSection" hidden>
+        <div class="install-copy">
+          <svg class="icon" aria-hidden="true"><use href="#i-smartphone"></use></svg>
+          <div>
+            <h3>Instalar en el móvil</h3>
+            <p>Accede a la app a pantalla completa y úsala sin conexión.</p>
+          </div>
+        </div>
+        <button class="btn btn-secondary btn-full" type="button" id="installButton">Instalar aplicación</button>
+      </section>
+    </div>
+  </dialog>
+
+  <dialog class="modal sheet account-dialog" id="accountDialog" aria-labelledby="accountDialogTitle">
+    <span class="sheet-handle" aria-hidden="true"></span>
+    <header class="modal-header">
+      <div>
+        <p class="modal-eyebrow">Tu cuenta</p>
+        <h2 class="modal-title" id="accountDialogTitle">Sincronización</h2>
+      </div>
+      <button class="icon-button modal-close" type="button" data-close aria-label="Cerrar">
+        <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+      </button>
+    </header>
+    <div class="modal-body">
+      <section class="cloud-section" id="cloudUnavailableSection" hidden>
+        <div class="cloud-unavailable">
+          <span class="cloud-unavailable-icon" aria-hidden="true">
+            <svg class="icon"><use href="#i-cloud"></use></svg>
+          </span>
+          <div>
+            <h3>Nube no configurada</h3>
+            <p id="cloudUnavailableMessage">Esta copia de la app guarda los datos solo en este dispositivo.</p>
+          </div>
+        </div>
+        <div class="data-tip">
+          <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+          <p>Para activar la sincronización, crea un proyecto de Firebase y copia su configuración en <code>firebase-config.js</code>. El README incluye los pasos completos.</p>
+        </div>
+      </section>
+
+      <section class="cloud-section" id="cloudSignedOutSection" hidden>
+        <p class="modal-intro">Entra con tu cuenta para tener tus alumnos y clases en todos tus dispositivos. Los datos que ya tienes en este dispositivo se conservan.</p>
+        <div class="auth-tabs" role="tablist" aria-label="Acceso con correo electrónico">
+          <button class="auth-tab is-active" type="button" role="tab" aria-selected="true" data-auth-mode="signin">Entrar</button>
+          <button class="auth-tab" type="button" role="tab" aria-selected="false" data-auth-mode="signup">Crear cuenta</button>
+        </div>
+        <form id="authForm" novalidate>
+          <label class="field" for="authEmail">
+            <span class="field-label">Correo electrónico</span>
+            <input class="input" id="authEmail" type="email" autocomplete="email" inputmode="email" placeholder="tu@correo.com" required>
+          </label>
+          <label class="field" for="authPassword">
+            <span class="field-label">Contraseña</span>
+            <input class="input" id="authPassword" type="password" autocomplete="current-password" minlength="6" required>
+          </label>
+          <p class="field-hint" id="authPasswordHint" hidden>Usa al menos 6 caracteres.</p>
+          <p class="form-error" id="authError" role="alert" hidden></p>
+          <p class="inline-feedback" id="authFeedback" role="status" hidden></p>
+          <button class="btn btn-primary btn-full" type="submit" id="authSubmitButton">Entrar</button>
+          <button class="btn btn-ghost btn-full" type="button" id="authResetButton">He olvidado mi contraseña</button>
+        </form>
+        <div class="data-tip">
+          <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+          <p>La cuenta y la contraseña las gestiona Firebase. Esta app no recibe ni guarda tu contraseña.</p>
+        </div>
+      </section>
+
+      <section class="cloud-section" id="cloudSignedInSection" hidden>
+        <div class="cloud-account">
+          <span class="cloud-account-icon" aria-hidden="true">
+            <svg class="icon"><use href="#i-cloud"></use></svg>
+          </span>
+          <div class="cloud-account-copy">
+            <p class="cloud-account-label">Sesión iniciada</p>
+            <p class="cloud-account-email" id="cloudAccountEmail"></p>
+          </div>
+          <span class="cloud-status-pill" id="cloudStatusPill">Sincronizado</span>
+        </div>
+        <p class="cloud-status-text" id="cloudStatusText"></p>
+        <p class="cloud-last-sync" id="cloudLastSync"></p>
+        <div class="cloud-conflict-box" id="cloudConflictBox" hidden>
+          <p><strong>Hay datos distintos en la nube y en este dispositivo.</strong> Elige qué datos quieres conservar.</p>
+          <button class="btn btn-secondary btn-full" type="button" id="resolveConflictButton">Resolver conflicto</button>
+        </div>
+        <div class="data-actions">
+          <button class="btn btn-primary btn-full" type="button" id="syncNowButton">
+            <svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>
+            <span>Sincronizar ahora</span>
+          </button>
+          <button class="btn btn-secondary btn-full" type="button" id="signOutButton">
+            <svg class="icon" aria-hidden="true"><use href="#i-log-out"></use></svg>
+            <span>Cerrar sesión</span>
+          </button>
+        </div>
+        <p class="field-hint">Al cerrar sesión, los datos siguen guardados en este dispositivo. Puedes volver a entrar cuando quieras.</p>
+      </section>
+    </div>
+  </dialog>
+
+  <dialog class="modal confirm-dialog sync-conflict-dialog" id="syncConflictDialog" aria-labelledby="syncConflictTitle">
+    <div class="confirm-body">
+      <span class="confirm-icon is-info" aria-hidden="true">
+        <svg class="icon"><use href="#i-cloud"></use></svg>
+      </span>
+      <h2 class="modal-title" id="syncConflictTitle">Datos distintos</h2>
+      <p class="confirm-message" id="syncConflictMessage"></p>
+      <p class="sync-conflict-meta" id="syncConflictMeta"></p>
+    </div>
+    <footer class="modal-footer">
+      <button class="btn btn-secondary btn-full" type="button" id="conflictUseCloudButton">Usar los de la nube</button>
+      <button class="btn btn-primary btn-full" type="button" id="conflictUseLocalButton">Subir los de este dispositivo</button>
+    </footer>
+  </dialog>
+
+  <dialog class="modal confirm-dialog" id="confirmDialog" aria-labelledby="confirmTitle">
+    <div class="confirm-body">
+      <span class="confirm-icon" id="confirmIcon" aria-hidden="true">
+        <svg class="icon"><use href="#i-trash"></use></svg>
+      </span>
+      <h2 class="modal-title" id="confirmTitle">Confirmar</h2>
+      <p class="confirm-message" id="confirmMessage"></p>
+    </div>
+    <footer class="modal-footer">
+      <button class="btn btn-ghost" type="button" id="confirmCancelButton">Cancelar</button>
+      <button class="btn btn-danger" type="button" id="confirmAcceptButton">Eliminar</button>
+    </footer>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-icon" aria-hidden="true"><svg class="icon"><use href="#i-check-circle" id="toastIconUse"></use></svg></span>
+    <span id="toastMessage"></span>
+  </div>
+
+  <noscript>
+    <div class="noscript-message">Esta aplicación necesita JavaScript para funcionar. Actívalo en tu navegador y vuelve a cargar la página.</div>
+  </noscript>
+</body>
+</html>
