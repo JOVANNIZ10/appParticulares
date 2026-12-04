@@ -2,6 +2,7 @@ firebase-debug.log
 firestore-debug.log
 ui-debug.log
 .firebase/
+.vercel/
 node_modules/
 .DS_Store
 Thumbs.db

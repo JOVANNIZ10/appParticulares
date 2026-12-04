@@ -23,7 +23,51 @@ npx serve .
 
 Abre `http://localhost:8000` en el navegador. El service worker solo se activa en `localhost` o en HTTPS.
 
-## Publicarla gratis en GitHub Pages
+## Publicarla gratis en Vercel
+
+La app es estática y no necesita build. El archivo `vercel.json` ya lo configura como framework «Other», deja el comando de build vacío y añade cabeceras para que el service worker y la configuración de Firebase no queden cacheados.
+
+### Con la CLI (sin necesidad de Git)
+
+Desde la carpeta del proyecto:
+
+```bash
+npx vercel login
+npx vercel
+npx vercel --prod
+```
+
+En el primer despliegue:
+
+- Nombre del proyecto: por ejemplo `mis-clases`.
+- Directorio del código: `./`.
+- Framework Preset: **Other** (ya viene forzado por `vercel.json`).
+- Build Command: vacío.
+- Output Directory: vacío o `.`.
+
+`vercel` crea una URL de previsualización; `vercel --prod` publica la versión definitiva, por ejemplo:
+
+`https://mis-clases.vercel.app`
+
+### Desde GitHub
+
+1. Sube el proyecto a un repositorio.
+2. En Vercel, entra en **Add New → Project** e importa el repositorio.
+3. En **Framework Preset**, elige **Other**.
+4. Deja **Build Command** vacío y **Output Directory** vacío o `.`.
+5. Pulsa **Deploy**.
+
+Cada push a la rama principal volverá a desplegar la app automáticamente.
+
+### Después de desplegar
+
+- Añade el dominio de producción en **Firebase → Authentication → Settings → Authorized domains**, por ejemplo `mis-clases.vercel.app` (sin `https://` ni ruta).
+- Los despliegues de previsualización de Vercel usan otros dominios. Firebase no admite comodines, así que el acceso con cuenta solo funcionará en los dominios que añadas expresamente. Para el día a día usa el dominio de producción.
+- Si usas un dominio propio, añádelo también a los dominios autorizados de Firebase.
+- HTTPS y el service worker funcionan directamente; la app se puede instalar en el móvil igual que en local.
+- Para actualizar, ejecuta `npx vercel --prod` o haz push a Git. Si cambias archivos de la app, sube antes `CACHE_NAME` en `sw.js`.
+
+## Publicarla también en GitHub Pages
 
 1. Crea un repositorio en GitHub, por ejemplo `mis-clases`.
 2. Sube todos los archivos del proyecto manteniendo las carpetas `icons/`, `tests/` y `vendor/`.
@@ -33,7 +77,7 @@ Abre `http://localhost:8000` en el navegador. El service worker solo se activa e
 
    `https://TU-USUARIO.github.io/mis-clases/`
 
-No hay que compilar nada. Las rutas son relativas, así que funciona igual dentro de una subcarpeta de GitHub Pages.
+No hay que compilar nada. Las rutas son relativas, así que funciona igual dentro de una subcarpeta de GitHub Pages. En este caso, añade `TU-USUARIO.github.io` a los dominios autorizados de Firebase.
 
 ## Instalarla en el móvil
 
@@ -62,7 +106,7 @@ La app funciona completa sin configurar nada: en ese caso guarda solo en el disp
 
 1. Entra en <https://console.firebase.google.com> y crea un proyecto (por ejemplo `mis-clases`). Puedes desactivar Google Analytics.
 2. En la página del proyecto, pulsa el icono **Web** (`</>`) para añadir una app web. Ponle un nombre y no marques Firebase Hosting.
-3. Firebase mostrará un objeto `firebaseConfig`. Copia esos valores en `firebase-config.js`, dentro de `window.FIREBASE_CONFIG`.
+3. Firebase mostrará un objeto `firebaseConfig`. Copia solo sus valores en `firebase-config.js`, dentro de `window.FIREBASE_CONFIG`. No pegues las líneas `import` ni `initializeApp` del ejemplo: esta app usa la SDK compat incluida en `vendor/firebase/`.
 4. En **Authentication → Sign-in method**, activa **Correo electrónico/contraseña**.
 5. En **Firestore Database**, crea la base de datos. Elige una ubicación cercana (por ejemplo `europe-west1` o `europe-west3`) y empieza en modo de producción.
 6. Publica las reglas de seguridad del apartado siguiente.
@@ -98,7 +142,10 @@ El archivo `firebase.json` ya apunta a `firestore.rules`.
 En **Authentication → Settings → Authorized domains**, comprueba que están:
 
 - `localhost` (para pruebas en tu ordenador).
-- `TU-USUARIO.github.io` (o el dominio donde publiques la app), sin `https://` ni ruta.
+- `TU-PROYECTO.vercel.app` (dominio de producción en Vercel).
+- `TU-USUARIO.github.io` (solo si publicas también en GitHub Pages).
+
+Todos sin `https://` ni ruta.
 
 Sin este paso, el acceso con correo funcionará en local pero no en la web publicada.
 
@@ -162,6 +209,8 @@ app.js               Lógica, almacenamiento, cálculos y sincronización
 firebase-config.js   Configuración de Firebase (vacía por defecto)
 firestore.rules      Reglas de seguridad por usuario
 firebase.json        Configuración de despliegue de reglas
+vercel.json          Configuración de despliegue en Vercel
+.vercelignore        Archivos que no se suben a Vercel
 manifest.json        Configuración PWA
 sw.js                Service worker (offline)
 icons/               Iconos de la app

@@ -1,0 +1,9 @@
+tests/
+firebase.json
+firestore.rules
+README.md
+.gitignore
+.firebase/
+.vercel/
+node_modules/
+*-debug.log
