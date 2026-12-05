@@ -1,27 +1,25 @@
 /* ==========================================================================
    Barra de navegación inferior · Componente independiente
-   Píldora blanca flotante, 5 acciones y botón central de crear.
-   No modifica los estilos existentes: solo añade la barra y reserva espacio.
+   Usa la paleta de la app: superficie, verde primario y modo oscuro.
    ========================================================================== */
 
 .bottom-nav {
+  --bottom-nav-create-lift: -6px;
+
   position: fixed;
   z-index: 35;
   bottom: calc(16px + env(safe-area-inset-bottom));
   left: 50%;
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  display: flex;
   align-items: center;
-  justify-items: center;
+  justify-content: space-evenly;
   width: min(calc(100% - 32px), 480px);
-  height: 72px;
-  padding: 0 10px;
-  border: 1px solid rgba(20, 30, 24, 0.06);
+  height: 76px;
+  padding: 0 4px;
+  border: 1px solid var(--line);
   border-radius: 999px;
-  background: #ffffff;
-  box-shadow:
-    0 24px 48px -20px rgba(14, 24, 19, 0.4),
-    0 8px 20px -12px rgba(14, 24, 19, 0.16);
+  background: var(--surface);
+  box-shadow: var(--glass-inner), var(--shadow-float);
   transform: translateX(-50%);
   -webkit-tap-highlight-color: transparent;
 }
@@ -32,16 +30,17 @@
   place-items: center;
   padding: 0;
   border: 0;
-  color: #1c211b;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
 
 .bottom-nav__item {
+  position: relative;
   width: 48px;
   height: 48px;
   border-radius: 50%;
   background: transparent;
+  color: var(--muted-strong);
   transition:
     background-color 180ms ease,
     color 180ms ease,
@@ -59,13 +58,14 @@
 }
 
 .bottom-nav__item.is-active {
-  background: #d4f24a;
-  color: #111510;
+  background: var(--primary);
+  color: var(--on-primary);
 }
 
 @media (hover: hover) {
   .bottom-nav__item:not(.is-active):hover {
-    background: rgba(20, 30, 24, 0.06);
+    background: var(--primary-soft);
+    color: var(--primary-strong);
   }
 }
 
@@ -75,21 +75,19 @@
 
 .bottom-nav__item:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(16, 107, 90, 0.4);
+  box-shadow: 0 0 0 3px var(--focus);
 }
 
-/* Botón central: más grande, elevado y con halo blanco para crear la muesca. */
+/* Botón central: más grande, centrado y con halo del color de la barra. */
 .bottom-nav__create {
-  width: 68px;
-  height: 68px;
-  border: 7px solid #ffffff;
+  width: 66px;
+  height: 66px;
+  border: 6px solid var(--surface);
   border-radius: 50%;
-  background: #d4f24a;
-  color: #111510;
-  box-shadow:
-    0 0 0 1px rgba(20, 30, 24, 0.04),
-    0 12px 24px -10px rgba(14, 24, 19, 0.5);
-  transform: translateY(-16px);
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: var(--shadow-float);
+  transform: translateY(var(--bottom-nav-create-lift));
   transition:
     transform 180ms ease,
     background-color 180ms ease;
@@ -106,24 +104,52 @@
 }
 
 .bottom-nav__create:active {
-  transform: translateY(-16px) scale(0.94);
+  transform: translateY(var(--bottom-nav-create-lift)) scale(0.94);
 }
 
 .bottom-nav__create:focus-visible {
   outline: none;
-  box-shadow:
-    0 0 0 3px rgba(16, 107, 90, 0.4),
-    0 12px 24px -10px rgba(14, 24, 19, 0.5);
+  box-shadow: 0 0 0 3px var(--focus), var(--shadow-float);
 }
 
-/* Integración con la app: el botón central sustituye a la barra fija antigua
-   y el contenido reserva espacio para que la píldora no tape nada. */
-body.has-bottom-nav .add-bar {
+/* Indicador de sincronización trasladado desde la cabecera. */
+.bottom-nav__dot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.bottom-nav__item.is-busy .bottom-nav__dot {
+  background: var(--pending-text);
+  animation: cloud-pulse 1.3s ease-in-out infinite;
+}
+
+.bottom-nav__item.is-offline .bottom-nav__dot {
+  background: var(--muted);
+}
+
+.bottom-nav__item.is-error .bottom-nav__dot,
+.bottom-nav__item.is-conflict .bottom-nav__dot {
+  background: var(--danger);
+}
+
+/* Integración: la barra sustituye a la cabecera y al botón fijo antiguo. */
+body.has-bottom-nav .topbar {
   display: none;
 }
 
 body.has-bottom-nav .content {
+  padding-top: calc(18px + env(safe-area-inset-top));
   padding-bottom: calc(128px + env(safe-area-inset-bottom));
+}
+
+body.has-bottom-nav .add-bar {
+  display: none;
 }
 
 body.has-bottom-nav .toast {
@@ -150,7 +176,7 @@ body.has-bottom-nav .toast {
 @media (min-width: 600px) {
   .bottom-nav {
     bottom: calc(24px + env(safe-area-inset-bottom));
-    height: 76px;
+    height: 80px;
   }
 
   .bottom-nav__item {
@@ -164,23 +190,12 @@ body.has-bottom-nav .toast {
   }
 
   body.has-bottom-nav .content {
+    padding-top: calc(22px + env(safe-area-inset-top));
     padding-bottom: calc(136px + env(safe-area-inset-bottom));
   }
 
   body.has-bottom-nav .toast {
     bottom: calc(132px + env(safe-area-inset-bottom));
-  }
-}
-
-/* El diseño de referencia mantiene la píldora blanca también en modo oscuro;
-   solo se refuerza la sombra para que flote sobre el fondo oscuro. */
-@media (prefers-color-scheme: dark) {
-  .bottom-nav {
-    border-color: rgba(255, 255, 255, 0.14);
-    background: #ffffff;
-    box-shadow:
-      0 26px 52px -18px rgba(0, 0, 0, 0.7),
-      0 8px 22px -12px rgba(0, 0, 0, 0.5);
   }
 }
 

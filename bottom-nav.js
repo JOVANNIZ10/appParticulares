@@ -51,7 +51,11 @@
     nav.setAttribute('aria-label', 'Navegación principal');
     nav.innerHTML = NAV_ITEMS.map((item) => {
       const className = item.create ? 'bottom-nav__create' : 'bottom-nav__item';
-      return `<button class="${className}" type="button" data-nav-item="${item.id}" aria-label="${item.label}">${iconMarkup(item.icon)}</button>`;
+      const dot =
+        item.id === 'account'
+          ? '<span class="bottom-nav__dot" data-nav-dot hidden aria-hidden="true"></span>'
+          : '';
+      return `<button class="${className}" type="button" data-nav-item="${item.id}" aria-label="${item.label}">${iconMarkup(item.icon)}${dot}</button>`;
     }).join('');
 
     document.body.appendChild(nav);
@@ -66,6 +70,7 @@
     });
 
     setActive('home');
+    bindCloudIndicator();
   }
 
   function handleNavClick(event) {
@@ -138,6 +143,37 @@
       if (isActive) button.setAttribute('aria-current', 'page');
       else button.removeAttribute('aria-current');
     });
+  }
+
+  function bindCloudIndicator() {
+    const accountButton = document.getElementById('accountButton');
+    const cloudDot = document.getElementById('cloudStatusDot');
+    const navAccount = nav.querySelector('[data-nav-item="account"]');
+    const navDot = navAccount?.querySelector('[data-nav-dot]');
+    if (!navAccount || !navDot) return;
+
+    const statusClasses = ['is-busy', 'is-offline', 'is-error', 'is-conflict'];
+
+    function sync() {
+      if (accountButton) {
+        statusClasses.forEach((className) => {
+          navAccount.classList.toggle(className, accountButton.classList.contains(className));
+        });
+        const label = accountButton.getAttribute('aria-label');
+        if (label) navAccount.setAttribute('aria-label', label);
+      }
+      navDot.hidden = cloudDot ? cloudDot.hidden : true;
+    }
+
+    sync();
+
+    const observer = new MutationObserver(sync);
+    if (accountButton) {
+      observer.observe(accountButton, { attributes: true, attributeFilter: ['class', 'aria-label'] });
+    }
+    if (cloudDot) {
+      observer.observe(cloudDot, { attributes: true, attributeFilter: ['hidden'] });
+    }
   }
 
   function syncActiveFromDialogs() {

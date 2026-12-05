@@ -1,5 +1,5 @@
 /* Service worker de Mis clases · Estrategia offline sencilla */
-const CACHE_NAME = 'mis-clases-v4';
+const CACHE_NAME = 'mis-clases-v5';
 
 const APP_SHELL = [
   './',
