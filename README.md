@@ -227,4 +227,4 @@ tests/               Pruebas de cálculos con Node
 
 ## Nota para futuras versiones
 
-Si modificas archivos de la app y ya la habías desplegado, cambia `CACHE_NAME` en `sw.js` (por ejemplo de `mis-clases-v7` a `mis-clases-v8`) para que los dispositivos instalados descarguen la nueva versión.
+Si modificas archivos de la app y ya la habías desplegado, cambia `CACHE_NAME` en `sw.js` (por ejemplo de `mis-clases-v8` a `mis-clases-v9`) para que los dispositivos instalados descarguen la nueva versión.

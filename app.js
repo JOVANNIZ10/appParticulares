@@ -1278,6 +1278,7 @@ function cacheElements() {
     classDialogEyebrow: document.getElementById('classDialogEyebrow'),
     classDialogTitle: document.getElementById('classDialogTitle'),
     classChild: document.getElementById('classChild'),
+    classStudentsHint: document.getElementById('classStudentsHint'),
     classDate: document.getElementById('classDate'),
     classHours: document.getElementById('classHours'),
     hoursMinusButton: document.getElementById('hoursMinusButton'),
@@ -2061,16 +2062,18 @@ function populateClassChildSelect(selectedChildId) {
 }
 
 function openClassDialog() {
-  if (state.children.length === 0) {
-    openStudentsDialog({ startAdding: true });
-    return;
-  }
-
   editingClassId = null;
+  const hasChildren = state.children.length > 0;
   const preferredChildId =
     view.childFilter !== 'all' && findChild(view.childFilter) ? view.childFilter : getDefaultChildId();
 
   populateClassChildSelect(preferredChildId);
+  if (!hasChildren) {
+    els.classChild.innerHTML = '<option value="">Sin alumnos</option>';
+  }
+  els.classChild.disabled = !hasChildren;
+  els.classStudentsHint.hidden = hasChildren;
+  els.classSubmitButton.disabled = !hasChildren;
   els.classDate.value = todayISO();
   els.classHours.value = '1';
   els.classDialogEyebrow.textContent = 'Nueva clase';
@@ -2092,6 +2095,9 @@ function openEditClassDialog(classId) {
 
   editingClassId = lesson.id;
   populateClassChildSelect(lesson.childId);
+  els.classChild.disabled = false;
+  els.classStudentsHint.hidden = true;
+  els.classSubmitButton.disabled = false;
   els.classDate.value = lesson.date;
   els.classHours.value = formatDecimalInput(lesson.hours);
   els.classDialogEyebrow.textContent = 'Editar registro';
