@@ -1,0 +1,192 @@
+/* ==========================================================================
+   Barra de navegación inferior · Componente independiente
+   Píldora blanca flotante, 5 acciones y botón central de crear.
+   No modifica los estilos existentes: solo añade la barra y reserva espacio.
+   ========================================================================== */
+
+.bottom-nav {
+  position: fixed;
+  z-index: 35;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  left: 50%;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: center;
+  justify-items: center;
+  width: min(calc(100% - 32px), 480px);
+  height: 72px;
+  padding: 0 10px;
+  border: 1px solid rgba(20, 30, 24, 0.06);
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow:
+    0 24px 48px -20px rgba(14, 24, 19, 0.4),
+    0 8px 20px -12px rgba(14, 24, 19, 0.16);
+  transform: translateX(-50%);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.bottom-nav__item,
+.bottom-nav__create {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  color: #1c211b;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.bottom-nav__item {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: transparent;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.bottom-nav__item .bottom-nav__icon {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bottom-nav__item.is-active {
+  background: #d4f24a;
+  color: #111510;
+}
+
+@media (hover: hover) {
+  .bottom-nav__item:not(.is-active):hover {
+    background: rgba(20, 30, 24, 0.06);
+  }
+}
+
+.bottom-nav__item:active {
+  transform: scale(0.92);
+}
+
+.bottom-nav__item:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(16, 107, 90, 0.4);
+}
+
+/* Botón central: más grande, elevado y con halo blanco para crear la muesca. */
+.bottom-nav__create {
+  width: 68px;
+  height: 68px;
+  border: 7px solid #ffffff;
+  border-radius: 50%;
+  background: #d4f24a;
+  color: #111510;
+  box-shadow:
+    0 0 0 1px rgba(20, 30, 24, 0.04),
+    0 12px 24px -10px rgba(14, 24, 19, 0.5);
+  transform: translateY(-16px);
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease;
+}
+
+.bottom-nav__create .bottom-nav__icon {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bottom-nav__create:active {
+  transform: translateY(-16px) scale(0.94);
+}
+
+.bottom-nav__create:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 3px rgba(16, 107, 90, 0.4),
+    0 12px 24px -10px rgba(14, 24, 19, 0.5);
+}
+
+/* Integración con la app: el botón central sustituye a la barra fija antigua
+   y el contenido reserva espacio para que la píldora no tape nada. */
+body.has-bottom-nav .add-bar {
+  display: none;
+}
+
+body.has-bottom-nav .content {
+  padding-bottom: calc(128px + env(safe-area-inset-bottom));
+}
+
+body.has-bottom-nav .toast {
+  bottom: calc(120px + env(safe-area-inset-bottom));
+}
+
+@media (max-width: 359px) {
+  .bottom-nav__item {
+    width: 44px;
+    height: 44px;
+  }
+
+  .bottom-nav__create {
+    width: 60px;
+    height: 60px;
+  }
+
+  .bottom-nav__create .bottom-nav__icon {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+@media (min-width: 600px) {
+  .bottom-nav {
+    bottom: calc(24px + env(safe-area-inset-bottom));
+    height: 76px;
+  }
+
+  .bottom-nav__item {
+    width: 50px;
+    height: 50px;
+  }
+
+  .bottom-nav__create {
+    width: 70px;
+    height: 70px;
+  }
+
+  body.has-bottom-nav .content {
+    padding-bottom: calc(136px + env(safe-area-inset-bottom));
+  }
+
+  body.has-bottom-nav .toast {
+    bottom: calc(132px + env(safe-area-inset-bottom));
+  }
+}
+
+/* El diseño de referencia mantiene la píldora blanca también en modo oscuro;
+   solo se refuerza la sombra para que flote sobre el fondo oscuro. */
+@media (prefers-color-scheme: dark) {
+  .bottom-nav {
+    border-color: rgba(255, 255, 255, 0.14);
+    background: #ffffff;
+    box-shadow:
+      0 26px 52px -18px rgba(0, 0, 0, 0.7),
+      0 8px 22px -12px rgba(0, 0, 0, 0.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bottom-nav__item,
+  .bottom-nav__create {
+    transition: none;
+  }
+}

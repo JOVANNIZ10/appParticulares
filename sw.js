@@ -1,11 +1,13 @@
 /* Service worker de Mis clases · Estrategia offline sencilla */
-const CACHE_NAME = 'mis-clases-v3';
+const CACHE_NAME = 'mis-clases-v4';
 
 const APP_SHELL = [
   './',
   './index.html',
   './styles.css',
+  './bottom-nav.css',
   './app.js',
+  './bottom-nav.js',
   './firebase-config.js',
   './vendor/firebase/firebase-app-compat.js',
   './vendor/firebase/firebase-auth-compat.js',
