@@ -3,6 +3,7 @@
 Aplicación web sencilla para llevar el control de clases particulares: alumnos, horas, importes, pagos y copias de seguridad. Funciona sin backend y sin conexión; la sincronización en la nube es opcional.
 
 - HTML, CSS y JavaScript puro. Sin frameworks, sin build.
+- Interfaz con efecto cristal (glassmorphism): barra, resumen y diálogos translúcidos con desenfoque; el resto de tarjetas usa superficies ligeras para no penalizar el rendimiento en móvil.
 - Datos guardados primero en el `localStorage` del navegador.
 - Sincronización opcional entre dispositivos con Firebase (Authentication + Firestore).
 - Diseño mobile-first, en español, con modo claro y oscuro automático.
@@ -27,6 +28,10 @@ Abre `http://localhost:8000` en el navegador. El service worker solo se activa e
 
 La app es estática y no necesita build. El archivo `vercel.json` ya lo configura como framework «Other», deja el comando de build vacío y añade cabeceras para que el service worker y la configuración de Firebase no queden cacheados.
 
+La versión publicada de este proyecto está en:
+
+`https://apparticulares.vercel.app`
+
 ### Con la CLI (sin necesidad de Git)
 
 Desde la carpeta del proyecto:
@@ -39,15 +44,13 @@ npx vercel --prod
 
 En el primer despliegue:
 
-- Nombre del proyecto: por ejemplo `mis-clases`.
+- Nombre del proyecto: por ejemplo `apparticulares`.
 - Directorio del código: `./`.
 - Framework Preset: **Other** (ya viene forzado por `vercel.json`).
 - Build Command: vacío.
 - Output Directory: vacío o `.`.
 
-`vercel` crea una URL de previsualización; `vercel --prod` publica la versión definitiva, por ejemplo:
-
-`https://mis-clases.vercel.app`
+`vercel` crea una URL de previsualización; `vercel --prod` publica la versión definitiva.
 
 ### Desde GitHub
 
@@ -61,7 +64,7 @@ Cada push a la rama principal volverá a desplegar la app automáticamente.
 
 ### Después de desplegar
 
-- Añade el dominio de producción en **Firebase → Authentication → Settings → Authorized domains**, por ejemplo `mis-clases.vercel.app` (sin `https://` ni ruta).
+- Añade el dominio de producción en **Firebase → Authentication → Settings → Authorized domains**, en este proyecto `apparticulares.vercel.app` (sin `https://` ni ruta).
 - Los despliegues de previsualización de Vercel usan otros dominios. Firebase no admite comodines, así que el acceso con cuenta solo funcionará en los dominios que añadas expresamente. Para el día a día usa el dominio de producción.
 - Si usas un dominio propio, añádelo también a los dominios autorizados de Firebase.
 - HTTPS y el service worker funcionan directamente; la app se puede instalar en el móvil igual que en local.
@@ -142,7 +145,7 @@ El archivo `firebase.json` ya apunta a `firestore.rules`.
 En **Authentication → Settings → Authorized domains**, comprueba que están:
 
 - `localhost` (para pruebas en tu ordenador).
-- `TU-PROYECTO.vercel.app` (dominio de producción en Vercel).
+- `apparticulares.vercel.app` (dominio de producción en Vercel).
 - `TU-USUARIO.github.io` (solo si publicas también en GitHub Pages).
 
 Todos sin `https://` ni ruta.
@@ -215,9 +218,10 @@ manifest.json        Configuración PWA
 sw.js                Service worker (offline)
 icons/               Iconos de la app
 vendor/firebase/     SDK de Firebase incluido en local
+GLASMORFISMO.md      Guía de estilos de cristal usada como referencia
 tests/               Pruebas de cálculos con Node
 ```
 
 ## Nota para futuras versiones
 
-Si modificas archivos de la app y ya la habías desplegado, cambia `CACHE_NAME` en `sw.js` (por ejemplo de `mis-clases-v2` a `mis-clases-v3`) para que los dispositivos instalados descarguen la nueva versión.
+Si modificas archivos de la app y ya la habías desplegado, cambia `CACHE_NAME` en `sw.js` (por ejemplo de `mis-clases-v3` a `mis-clases-v4`) para que los dispositivos instalados descarguen la nueva versión.

@@ -2,8 +2,9 @@ tests/
 firebase.json
 firestore.rules
 README.md
+GLASMORFISMO.md
 .gitignore
-.firebase/
 .vercel/
+.firebase/
 node_modules/
 *-debug.log
