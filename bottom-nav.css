@@ -4,8 +4,6 @@
    ========================================================================== */
 
 .bottom-nav {
-  --bottom-nav-create-lift: -6px;
-
   position: fixed;
   z-index: 35;
   bottom: calc(16px + env(safe-area-inset-bottom));
@@ -78,24 +76,23 @@
   box-shadow: 0 0 0 3px var(--focus);
 }
 
-/* Botón central: más grande, centrado y con halo del color de la barra. */
+/* Botón central: algo más grande, centrado por completo dentro de la barra. */
 .bottom-nav__create {
-  width: 66px;
-  height: 66px;
-  border: 6px solid var(--surface);
+  width: 58px;
+  height: 58px;
+  border: 0;
   border-radius: 50%;
   background: var(--primary);
   color: var(--on-primary);
-  box-shadow: var(--shadow-float);
-  transform: translateY(var(--bottom-nav-create-lift));
+  box-shadow: 0 5px 14px -7px rgba(9, 77, 65, 0.5);
   transition:
     transform 180ms ease,
     background-color 180ms ease;
 }
 
 .bottom-nav__create .bottom-nav__icon {
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   fill: none;
   stroke: currentColor;
   stroke-width: 2.4;
@@ -104,12 +101,12 @@
 }
 
 .bottom-nav__create:active {
-  transform: translateY(var(--bottom-nav-create-lift)) scale(0.94);
+  transform: scale(0.94);
 }
 
 .bottom-nav__create:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 3px var(--focus), var(--shadow-float);
+  box-shadow: 0 0 0 3px var(--focus);
 }
 
 /* Indicador de sincronización trasladado desde la cabecera. */
@@ -163,13 +160,13 @@ body.has-bottom-nav .toast {
   }
 
   .bottom-nav__create {
-    width: 60px;
-    height: 60px;
+    width: 52px;
+    height: 52px;
   }
 
   .bottom-nav__create .bottom-nav__icon {
-    width: 26px;
-    height: 26px;
+    width: 24px;
+    height: 24px;
   }
 }
 
@@ -185,8 +182,13 @@ body.has-bottom-nav .toast {
   }
 
   .bottom-nav__create {
-    width: 70px;
-    height: 70px;
+    width: 62px;
+    height: 62px;
+  }
+
+  .bottom-nav__create .bottom-nav__icon {
+    width: 28px;
+    height: 28px;
   }
 
   body.has-bottom-nav .content {
