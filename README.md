@@ -4,7 +4,7 @@ Aplicación web sencilla para llevar el control de clases particulares: alumnos,
 
 - HTML, CSS y JavaScript puro. Sin frameworks, sin build.
 - Interfaz con efecto cristal (glassmorphism): barra, resumen y diálogos translúcidos con desenfoque; el resto de tarjetas usa superficies ligeras para no penalizar el rendimiento en móvil.
-- Barra de navegación inferior (sustituye a la cabecera superior) con Inicio, Alumnos, Datos y Cuenta, y botón central para añadir clases.
+- Barra de navegación inferior (sustituye a la cabecera superior) con Inicio, Alumnos, Datos y Cuenta, y botón central para añadir clases. Los paneles se despliegan hacia arriba desde el borde superior de la barra.
 - Datos guardados primero en el `localStorage` del navegador.
 - Sincronización opcional entre dispositivos con Firebase (Authentication + Firestore).
 - Diseño mobile-first, en español, con modo claro y oscuro automático.
@@ -155,7 +155,7 @@ Sin este paso, el acceso con correo funcionará en local pero no en la web publi
 
 ### 4. Uso de la cuenta
 
-- Pulsa el botón de nube en la barra superior o **Datos → Cuenta y sincronización**.
+- Pulsa el icono de nube en la barra inferior o **Datos → Cuenta y sincronización**.
 - Crea una cuenta o entra con una existente.
 - La primera vez, si tanto la nube como este dispositivo ya tienen datos, la app te preguntará si quieres conservar los locales o usar los de la nube. No se sobrescribe nada sin confirmar.
 - Los cambios se suben solos unos instantes después de cada modificación. La nube también se escucha en tiempo real: si cambias algo en otro dispositivo, se actualiza aquí.
@@ -227,4 +227,4 @@ tests/               Pruebas de cálculos con Node
 
 ## Nota para futuras versiones
 
-Si modificas archivos de la app y ya la habías desplegado, cambia `CACHE_NAME` en `sw.js` (por ejemplo de `mis-clases-v6` a `mis-clases-v7`) para que los dispositivos instalados descarguen la nueva versión.
+Si modificas archivos de la app y ya la habías desplegado, cambia `CACHE_NAME` en `sw.js` (por ejemplo de `mis-clases-v7` a `mis-clases-v8`) para que los dispositivos instalados descarguen la nueva versión.

@@ -1477,7 +1477,8 @@ a {
    -------------------------------------------------------------------------- */
 
 dialog.modal {
-  position: relative;
+  position: fixed;
+  inset: 0;
   width: min(calc(100% - 24px), 540px);
   max-height: min(90dvh, 820px);
   margin: auto;
