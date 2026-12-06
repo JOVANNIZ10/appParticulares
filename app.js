@@ -54,6 +54,7 @@ let storageHadError = false;
 let els = {};
 let authMode = 'signin';
 let authBusy = false;
+let dialogScrollY = 0;
 
 const cloud = {
   configured: false,
@@ -1760,6 +1761,27 @@ function clearInlineFeedback(element) {
    Acciones e interacción
    ========================================================================== */
 
+function updateDialogScrollLock() {
+  const root = document.documentElement;
+  const hasOpenDialog = Boolean(document.querySelector('dialog[open]'));
+
+  if (hasOpenDialog) {
+    if (root.classList.contains('has-open-dialog')) return;
+    dialogScrollY = window.scrollY;
+    const scrollbarWidth = Math.max(0, window.innerWidth - root.clientWidth);
+    root.style.setProperty('--dialog-scroll-top', `${-dialogScrollY}px`);
+    root.style.setProperty('--dialog-scrollbar-width', `${scrollbarWidth}px`);
+    root.classList.add('has-open-dialog');
+    return;
+  }
+
+  if (!root.classList.contains('has-open-dialog')) return;
+  root.classList.remove('has-open-dialog');
+  root.style.removeProperty('--dialog-scroll-top');
+  root.style.removeProperty('--dialog-scrollbar-width');
+  window.scrollTo(0, dialogScrollY);
+}
+
 function bindEvents() {
   els.prevMonthButton.addEventListener('click', () => {
     view.month = shiftMonth(view.month, -1);
@@ -1791,6 +1813,11 @@ function bindEvents() {
         dialog.close('cancel');
       }
     });
+  });
+
+  document.querySelectorAll('dialog').forEach((dialog) => {
+    dialog.addEventListener('toggle', updateDialogScrollLock);
+    dialog.addEventListener('close', updateDialogScrollLock);
   });
 
   els.classForm.addEventListener('submit', handleClassSubmit);

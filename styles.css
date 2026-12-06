@@ -151,6 +151,22 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* Bloquea el scroll de la página mientras hay un diálogo abierto.
+   El body se fija con el desplazamiento actual para que no salte en iOS. */
+html.has-open-dialog,
+html.has-open-dialog body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+html.has-open-dialog body {
+  position: fixed;
+  top: var(--dialog-scroll-top, 0px);
+  right: 0;
+  left: 0;
+  padding-right: var(--dialog-scrollbar-width, 0px);
+}
+
 /* Fondo ambiental: da materia al cristal sin imágenes externas. */
 
 .ambient {

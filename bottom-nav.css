@@ -15,7 +15,7 @@
   height: 76px;
   padding: 0 4px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--bottom-nav-radius, 38px);
   background: var(--surface);
   box-shadow: var(--glass-inner), var(--shadow-float);
   transform: translateX(-50%);
@@ -156,6 +156,15 @@ body.has-bottom-nav .toast {
 /* Altura libre hasta el borde superior de la barra (incluye el hueco inferior). */
 body.has-bottom-nav {
   --bottom-nav-clearance: calc(92px + env(safe-area-inset-bottom));
+  --bottom-nav-sheet-gap: 12px;
+  --bottom-nav-radius: 38px;
+}
+
+/* Los paneles comparten el ancho y la redondez de la barra. */
+body.has-bottom-nav dialog.sheet {
+  width: min(calc(100% - 32px), 480px);
+  max-width: min(calc(100% - 32px), 480px);
+  border-radius: var(--bottom-nav-radius);
 }
 
 @media (max-width: 359px) {
@@ -207,16 +216,17 @@ body.has-bottom-nav {
 
   body.has-bottom-nav {
     --bottom-nav-clearance: calc(104px + env(safe-area-inset-bottom));
+    --bottom-nav-radius: 40px;
   }
 }
 
 /* En móvil, los paneles se despliegan hacia arriba desde el borde de la barra. */
 @media (max-width: 600px) {
   body.has-bottom-nav dialog.sheet {
-    margin: auto 0 var(--bottom-nav-clearance);
-    max-height: calc(100dvh - var(--bottom-nav-clearance) - 12px);
+    margin: auto;
+    margin-bottom: calc(var(--bottom-nav-clearance) + var(--bottom-nav-sheet-gap));
+    max-height: calc(100dvh - var(--bottom-nav-clearance) - var(--bottom-nav-sheet-gap) - 12px);
     border: 1px solid var(--glass-border);
-    border-radius: 24px;
   }
 
   body.has-bottom-nav dialog.sheet[open] {

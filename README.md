@@ -4,7 +4,7 @@ Aplicación web sencilla para llevar el control de clases particulares: alumnos,
 
 - HTML, CSS y JavaScript puro. Sin frameworks, sin build.
 - Interfaz con efecto cristal (glassmorphism): barra, resumen y diálogos translúcidos con desenfoque; el resto de tarjetas usa superficies ligeras para no penalizar el rendimiento en móvil.
-- Barra de navegación inferior (sustituye a la cabecera superior) con Inicio, Alumnos, Datos y Cuenta, y botón central para añadir clases. Los paneles se despliegan hacia arriba desde el borde superior de la barra.
+- Barra de navegación inferior (sustituye a la cabecera superior) con Inicio, Alumnos, Datos y Cuenta, y botón central para añadir clases. Los paneles comparten el ancho y la redondez de la barra, se abren con una pequeña separación sobre ella y bloquean el scroll de la página.
 - Datos guardados primero en el `localStorage` del navegador.
 - Sincronización opcional entre dispositivos con Firebase (Authentication + Firestore).
 - Diseño mobile-first, en español, con modo claro y oscuro automático.
@@ -227,4 +227,4 @@ tests/               Pruebas de cálculos con Node
 
 ## Nota para futuras versiones
 
-Si modificas archivos de la app y ya la habías desplegado, cambia `CACHE_NAME` en `sw.js` (por ejemplo de `mis-clases-v8` a `mis-clases-v9`) para que los dispositivos instalados descarguen la nueva versión.
+Si modificas archivos de la app y ya la habías desplegado, cambia `CACHE_NAME` en `sw.js` (por ejemplo de `mis-clases-v9` a `mis-clases-v10`) para que los dispositivos instalados descarguen la nueva versión.
