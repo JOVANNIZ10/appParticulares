@@ -14,6 +14,7 @@ const {
   shiftMonth,
   parseHoursInput,
   parseRateInput,
+  resolveClassDate,
   sanitizeState,
   parseBackup,
 } = require('../app.js');
@@ -156,6 +157,17 @@ test('las fechas se muestran en formato DD/MM/AAAA', () => {
   assert.equal(formatDateES('2026-12-03'), '03/12/2026');
   assert.equal(formatDateES('2027-01-05'), '05/01/2027');
   assert.equal(formatDateES('03/12/2026'), '');
+});
+
+test('al editar sin tocar la fecha se conserva la de esa clase, no la de otra', () => {
+  assert.equal(
+    resolveClassDate('2026-12-20', '2026-12-05', false),
+    '2026-12-05',
+    'un valor visual antiguo no debe cambiar la fecha de la clase',
+  );
+  assert.equal(resolveClassDate('2026-12-20', '2026-12-05', true), '2026-12-20');
+  assert.equal(resolveClassDate('2026-12-20', '', false), '2026-12-20');
+  assert.equal(resolveClassDate('', '2026-12-05', false), '2026-12-05');
 });
 
 test('se aceptan horas y precios con coma o punto y se rechazan valores inválidos', () => {

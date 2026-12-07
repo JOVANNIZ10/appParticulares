@@ -1671,8 +1671,10 @@ dialog.sheet form {
 
 .field-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  /* En iOS el campo de fecha tiene un ancho mínimo nativo que puede invadir
+     el campo de horas. Apilado siempre ocupa todo el ancho disponible. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
 }
 
 .input {
@@ -2621,11 +2623,6 @@ select.input {
     padding-right: 8px;
     padding-left: 8px;
     font-size: 0.66rem;
-  }
-
-  .field-row {
-    grid-template-columns: 1fr;
-    gap: 0;
   }
 
   .stepper-button {

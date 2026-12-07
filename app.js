@@ -46,6 +46,8 @@ let view = {
 };
 
 let editingClassId = null;
+let classDateDraft = '';
+let classDateTouched = false;
 let editingChildId = null;
 let toastTimer = null;
 let deferredInstallPrompt = null;
@@ -1822,12 +1824,19 @@ function bindEvents() {
 
   els.classForm.addEventListener('submit', handleClassSubmit);
   els.classChild.addEventListener('change', updateClassPreview);
+  const markClassDateTouched = () => {
+    classDateTouched = els.classDate.value !== classDateDraft;
+  };
+  els.classDate.addEventListener('input', markClassDateTouched);
+  els.classDate.addEventListener('change', markClassDateTouched);
   els.classHours.addEventListener('input', updateClassPreview);
   els.classHours.addEventListener('focus', (event) => event.target.select());
   els.hoursMinusButton.addEventListener('click', () => adjustHours(-0.5));
   els.hoursPlusButton.addEventListener('click', () => adjustHours(0.5));
   els.classDialog.addEventListener('close', () => {
     editingClassId = null;
+    classDateDraft = '';
+    classDateTouched = false;
     clearInlineFeedback(els.classFormError);
   });
 
@@ -2088,8 +2097,22 @@ function populateClassChildSelect(selectedChildId) {
   els.classChild.value = hasSelected ? selectedChildId : getDefaultChildId();
 }
 
+function setClassDateValue(date) {
+  // En Safari/iOS el control nativo de fecha puede no refrescarse si estaba oculto.
+  // Se limpia y se vuelve a asignar con el diálogo ya abierto.
+  els.classDate.value = '';
+  els.classDate.value = date;
+}
+
+function resolveClassDate(inputValue, draftDate, touched) {
+  if (touched) return inputValue;
+  return draftDate || inputValue;
+}
+
 function openClassDialog() {
   editingClassId = null;
+  classDateDraft = todayISO();
+  classDateTouched = false;
   const hasChildren = state.children.length > 0;
   const preferredChildId =
     view.childFilter !== 'all' && findChild(view.childFilter) ? view.childFilter : getDefaultChildId();
@@ -2101,18 +2124,23 @@ function openClassDialog() {
   els.classChild.disabled = !hasChildren;
   els.classStudentsHint.hidden = hasChildren;
   els.classSubmitButton.disabled = !hasChildren;
-  els.classDate.value = todayISO();
-  els.classHours.value = '1';
   els.classDialogEyebrow.textContent = 'Nueva clase';
   els.classDialogTitle.textContent = 'Añadir clase';
   els.classSubmitButton.textContent = 'Añadir clase';
   clearInlineFeedback(els.classFormError);
-  updateClassPreview();
 
   if (!els.classDialog.open) els.classDialog.showModal();
 
+  els.classHours.value = '1';
+  setClassDateValue(classDateDraft);
+  updateClassPreview();
+
   window.requestAnimationFrame(() => {
-    if (els.classDialog.open) els.classChild.focus({ preventScroll: true });
+    if (!els.classDialog.open) return;
+    if (!classDateTouched && els.classDate.value !== classDateDraft) {
+      setClassDateValue(classDateDraft);
+    }
+    els.classChild.focus({ preventScroll: true });
   });
 }
 
@@ -2121,22 +2149,29 @@ function openEditClassDialog(classId) {
   if (!lesson || state.children.length === 0) return;
 
   editingClassId = lesson.id;
+  classDateDraft = lesson.date;
+  classDateTouched = false;
   populateClassChildSelect(lesson.childId);
   els.classChild.disabled = false;
   els.classStudentsHint.hidden = true;
   els.classSubmitButton.disabled = false;
-  els.classDate.value = lesson.date;
-  els.classHours.value = formatDecimalInput(lesson.hours);
   els.classDialogEyebrow.textContent = 'Editar registro';
   els.classDialogTitle.textContent = 'Editar clase';
   els.classSubmitButton.textContent = 'Guardar cambios';
   clearInlineFeedback(els.classFormError);
-  updateClassPreview();
 
   if (!els.classDialog.open) els.classDialog.showModal();
 
+  els.classHours.value = formatDecimalInput(lesson.hours);
+  setClassDateValue(classDateDraft);
+  updateClassPreview();
+
   window.requestAnimationFrame(() => {
-    if (els.classDialog.open) els.classHours.focus();
+    if (!els.classDialog.open) return;
+    if (!classDateTouched && els.classDate.value !== classDateDraft) {
+      setClassDateValue(classDateDraft);
+    }
+    els.classHours.focus();
     els.classHours.select();
   });
 }
@@ -2202,9 +2237,15 @@ function handleClassSubmit(event) {
   event.preventDefault();
   clearInlineFeedback(els.classFormError);
 
+  const editingLesson = editingClassId ? findClass(editingClassId) : null;
+  if (editingClassId && !editingLesson) {
+    showClassFormError('Esta clase ya no existe. Cierra el formulario y vuelve a intentarlo.', els.classDate);
+    return;
+  }
+
   const childId = els.classChild.value;
   const child = findChild(childId);
-  const date = els.classDate.value;
+  const date = resolveClassDate(els.classDate.value, classDateDraft, classDateTouched);
   const hours = parseHoursInput(els.classHours.value);
 
   if (!child) {
@@ -2219,8 +2260,6 @@ function handleClassSubmit(event) {
     showClassFormError('Introduce un número de horas entre 0,01 y 24. Puedes usar decimales como 0,5 o 1,5.', els.classHours);
     return;
   }
-
-  const editingLesson = editingClassId ? findClass(editingClassId) : null;
 
   if (editingLesson) {
     const previousLesson = { ...editingLesson };
@@ -2710,6 +2749,7 @@ if (typeof module !== 'undefined' && module.exports) {
     shiftMonth,
     parseHoursInput,
     parseRateInput,
+    resolveClassDate,
     roundToCents,
     sanitizeState,
     parseBackup,
