@@ -2624,7 +2624,8 @@ select.input {
   }
 
   .field-row {
-    gap: 8px;
+    grid-template-columns: 1fr;
+    gap: 0;
   }
 
   .stepper-button {
