@@ -1677,6 +1677,12 @@ dialog.sheet form {
   gap: 0;
 }
 
+.field-row > .field {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
 .input {
   width: 100%;
   min-width: 0;
@@ -1701,6 +1707,32 @@ dialog.sheet form {
   border-color: var(--primary);
   background: var(--glass-panel);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0 0 3px var(--primary-soft);
+}
+
+/* Safari/iOS conserva un ancho intrínseco en los controles de fecha que puede
+   sobresalir de la tarjeta. Se anula el aspecto nativo y se limita al 100 %. */
+input[type="date"].input {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  -webkit-min-logical-width: 0;
+  padding-right: 10px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+input[type="date"].input::-webkit-datetime-edit,
+input[type="date"].input::-webkit-date-and-time-value {
+  min-width: 0;
+  padding: 0;
+  text-align: left;
+}
+
+input[type="date"].input::-webkit-calendar-picker-indicator {
+  flex: none;
+  margin: 0 0 0 auto;
+  padding: 0;
 }
 
 select.input {

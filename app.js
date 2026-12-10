@@ -1824,11 +1824,16 @@ function bindEvents() {
 
   els.classForm.addEventListener('submit', handleClassSubmit);
   els.classChild.addEventListener('change', updateClassPreview);
-  const markClassDateTouched = () => {
-    classDateTouched = els.classDate.value !== classDateDraft;
+  const markClassDateTouched = (event) => {
+    // Safari/iOS puede actualizar el valor del selector nativo sin disparar
+    // input/change. Cualquier interacción real con el campo basta para confiar
+    // en el valor visible; los eventos programáticos no cuentan.
+    if (event && event.isTrusted === false) return;
+    classDateTouched = true;
   };
-  els.classDate.addEventListener('input', markClassDateTouched);
-  els.classDate.addEventListener('change', markClassDateTouched);
+  ['input', 'change', 'pointerdown', 'mousedown', 'touchstart', 'click', 'keydown'].forEach((type) => {
+    els.classDate.addEventListener(type, markClassDateTouched);
+  });
   els.classHours.addEventListener('input', updateClassPreview);
   els.classHours.addEventListener('focus', (event) => event.target.select());
   els.hoursMinusButton.addEventListener('click', () => adjustHours(-0.5));
