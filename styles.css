@@ -577,6 +577,44 @@ a {
   text-underline-offset: 3px;
 }
 
+/* Accesos rápidos a los meses que ya tienen clases guardadas. */
+.month-links {
+  display: flex;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding: 2px 2px 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.month-links::-webkit-scrollbar {
+  display: none;
+}
+
+.month-links .chip {
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 0.78rem;
+}
+
+.month-link-count {
+  display: inline-grid;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  place-items: center;
+  border-radius: 999px;
+  background: rgba(127, 127, 127, 0.18);
+  font-size: 0.7rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.month-links .chip.is-active .month-link-count {
+  background: rgba(255, 255, 255, 0.24);
+}
+
 /* --------------------------------------------------------------------------
    Tarjeta principal
    -------------------------------------------------------------------------- */

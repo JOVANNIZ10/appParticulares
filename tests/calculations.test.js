@@ -12,6 +12,7 @@ const {
   formatDateES,
   monthLabelES,
   shiftMonth,
+  getMonthsWithClasses,
   parseHoursInput,
   parseRateInput,
   resolveClassDate,
@@ -151,6 +152,19 @@ test('los meses cambian correctamente al cruzar de año', () => {
   assert.equal(shiftMonth('2027-01', -1), '2026-12');
   assert.equal(shiftMonth('2026-03', -1), '2026-02');
   assert.equal(monthLabelES('2026-12'), 'Diciembre de 2026');
+});
+
+test('los meses con clases se agrupan y ordenan de más reciente a más antiguo', () => {
+  assert.deepEqual(getMonthsWithClasses(makeFixture().classes), [
+    { month: '2027-01', count: 1 },
+    { month: '2026-12', count: 7 },
+    { month: '2026-11', count: 1 },
+  ]);
+  assert.deepEqual(getMonthsWithClasses([]), []);
+  assert.deepEqual(
+    getMonthsWithClasses([{ date: 'fecha-invalida' }, { date: '2026-12-01' }]),
+    [{ month: '2026-12', count: 1 }],
+  );
 });
 
 test('las fechas se muestran en formato DD/MM/AAAA', () => {

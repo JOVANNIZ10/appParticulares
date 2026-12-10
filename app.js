@@ -136,6 +136,26 @@ function monthLabelES(monthKey) {
   return label.charAt(0).toLocaleUpperCase('es') + label.slice(1);
 }
 
+function shortMonthLabel(monthKey) {
+  if (!isValidMonthKey(monthKey)) return '';
+  const [year, month] = monthKey.split('-').map(Number);
+  const label = monthFormatter.format(new Date(year, month - 1, 1));
+  return `${label.charAt(0).toLocaleUpperCase('es')}${label.slice(1, 3)} ${year}`;
+}
+
+function getMonthsWithClasses(classes) {
+  const counts = new Map();
+  (Array.isArray(classes) ? classes : []).forEach((lesson) => {
+    const monthKey = monthKeyFromDate(lesson.date);
+    if (!isValidMonthKey(monthKey)) return;
+    counts.set(monthKey, (counts.get(monthKey) || 0) + 1);
+  });
+
+  return Array.from(counts, ([month, count]) => ({ month, count })).sort((a, b) =>
+    b.month.localeCompare(a.month),
+  );
+}
+
 function formatMoney(cents) {
   const safeCents = Number.isFinite(cents) ? cents : 0;
   return euroFormatter.format(Math.round(safeCents) / 100);
@@ -1254,6 +1274,7 @@ function getChildMonthSummary(summary, childId) {
 function cacheElements() {
   els = {
     monthLabel: document.getElementById('monthLabel'),
+    monthLinks: document.getElementById('monthLinks'),
     prevMonthButton: document.getElementById('prevMonthButton'),
     nextMonthButton: document.getElementById('nextMonthButton'),
     todayMonthButton: document.getElementById('todayMonthButton'),
@@ -1379,6 +1400,34 @@ function renderMonthNavigation() {
   const label = monthLabelES(view.month);
   els.monthLabel.textContent = label;
   els.todayMonthButton.hidden = view.month === currentMonthKey();
+  renderMonthLinks();
+}
+
+function renderMonthLinks() {
+  if (!els.monthLinks) return;
+
+  const months = getMonthsWithClasses(state.classes);
+  const hasOtherMonth = months.some((entry) => entry.month !== view.month);
+  if (!hasOtherMonth) {
+    els.monthLinks.hidden = true;
+    els.monthLinks.innerHTML = '';
+    return;
+  }
+
+  els.monthLinks.innerHTML = months
+    .map(({ month, count }) => {
+      const active = month === view.month;
+      const label = shortMonthLabel(month);
+      const countLabel = pluralize(count, 'clase', 'clases');
+      return `
+        <button class="chip${active ? ' is-active' : ''}" type="button" data-action="select-month" data-month="${month}" aria-pressed="${active}" aria-label="${escapeHtml(`${label}: ${countLabel}`)}">
+          ${escapeHtml(label)}
+          <span class="month-link-count" aria-hidden="true">${count}</span>
+        </button>
+      `;
+    })
+    .join('');
+  els.monthLinks.hidden = false;
 }
 
 function renderHero(summary) {
@@ -1937,9 +1986,19 @@ function handleActionClick(event) {
   const actionElement = event.target.closest('[data-action]');
   if (!actionElement || actionElement.disabled) return;
 
-  const { action, childId, classId } = actionElement.dataset;
+  const { action, childId, classId, month } = actionElement.dataset;
 
   switch (action) {
+    case 'select-month':
+      if (isValidMonthKey(month)) {
+        view.month = month;
+        render();
+        window.requestAnimationFrame(() => {
+          const target = els.monthLinks?.querySelector(`[data-month="${month}"]`);
+          if (target) target.focus({ preventScroll: true });
+        });
+      }
+      break;
     case 'show-all':
       selectChildFilter('all', actionElement.classList.contains('chip') ? 'chip' : 'back');
       break;
@@ -2266,6 +2325,8 @@ function handleClassSubmit(event) {
     return;
   }
 
+  const savedMonthLabel = monthLabelES(monthKeyFromDate(date)).toLocaleLowerCase('es');
+
   if (editingLesson) {
     const previousLesson = { ...editingLesson };
     const previousPayments = state.payments;
@@ -2307,8 +2368,8 @@ function handleClassSubmit(event) {
     render();
     showToast(
       paymentWasRemoved
-        ? 'Clase actualizada. El pago de ese mes vuelve a estar pendiente.'
-        : 'Clase actualizada.',
+        ? `Clase actualizada en ${savedMonthLabel}. El pago de ese mes vuelve a estar pendiente.`
+        : `Clase actualizada en ${savedMonthLabel}.`,
     );
     return;
   }
@@ -2339,8 +2400,8 @@ function handleClassSubmit(event) {
   render();
   showToast(
     paymentWasRemoved
-      ? 'Clase añadida. El pago de ese mes vuelve a estar pendiente.'
-      : 'Clase añadida.',
+      ? `Clase añadida en ${savedMonthLabel}. El pago de ese mes vuelve a estar pendiente.`
+      : `Clase añadida en ${savedMonthLabel}.`,
   );
 }
 
@@ -2752,6 +2813,7 @@ if (typeof module !== 'undefined' && module.exports) {
     formatHours,
     monthLabelES,
     shiftMonth,
+    getMonthsWithClasses,
     parseHoursInput,
     parseRateInput,
     resolveClassDate,

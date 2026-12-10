@@ -95,7 +95,7 @@ Los datos de cada instalación/navegador son independientes. Sin nube, para pasa
 
 1. **Alumnos**: añade a cada niño/niña y su precio por hora.
 2. **Añadir clase**: elige alumno, fecha y horas (acepta decimales como `0,5` o `1,5`). Un solo toque guarda la clase.
-3. **Resumen**: cambia de mes con las flechas y consulta el total a recibir, las horas, lo pendiente y lo cobrado.
+3. **Resumen**: cambia de mes con las flechas o con los chips **Meses con clases** y consulta el total a recibir, las horas, lo pendiente y lo cobrado.
 4. **Filtro por alumno**: toca un chip o el nombre de un alumno para ver todas sus clases del mes y editar/borrar registros.
 5. **Pagos**: toca la etiqueta **Pendiente/Pagado** de un alumno para marcar su mes. El total pendiente se actualiza al instante. Si después añades una clase, cambias su importe o la borras, ese mes vuelve a **Pendiente** automáticamente para no dejar importes sin cobrar. Cambiar solo la fecha dentro del mismo mes conserva el estado de pago.
 6. **Datos**: exporta un JSON de seguridad regularmente. Importar una copia sustituye todos los datos actuales (se pide confirmación).
@@ -227,4 +227,4 @@ tests/               Pruebas de cálculos con Node
 
 ## Nota para futuras versiones
 
-Si modificas archivos de la app y ya la habías desplegado, cambia `CACHE_NAME` en `sw.js` (por ejemplo de `mis-clases-v12` a `mis-clases-v13`) para que los dispositivos instalados descarguen la nueva versión.
+Si modificas archivos de la app y ya la habías desplegado, cambia `CACHE_NAME` en `sw.js` (por ejemplo de `mis-clases-v13` a `mis-clases-v14`) para que los dispositivos instalados descarguen la nueva versión.
