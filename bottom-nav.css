@@ -1,6 +1,6 @@
 /* ==========================================================================
    Barra de navegación inferior · Componente independiente
-   Usa la paleta de la app: superficie, verde primario y modo oscuro.
+   Usa la paleta de la app: superficie, acento neutro y modo oscuro.
    ========================================================================== */
 
 .bottom-nav {
@@ -84,7 +84,7 @@
   border-radius: 50%;
   background: var(--primary);
   color: var(--on-primary);
-  box-shadow: 0 5px 14px -7px rgba(9, 77, 65, 0.5);
+  box-shadow: 0 5px 14px -7px rgba(23, 26, 25, 0.5);
   transition:
     transform 180ms ease,
     background-color 180ms ease;
