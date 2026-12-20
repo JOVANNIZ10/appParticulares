@@ -1267,7 +1267,6 @@ function cacheElements() {
     childrenList: document.getElementById('childrenList'),
     childDetailSection: document.getElementById('childDetailSection'),
     detailTitle: document.getElementById('detailTitle'),
-    detailMeta: document.getElementById('detailMeta'),
     detailSummary: document.getElementById('detailSummary'),
     classList: document.getElementById('classList'),
     addClassButton: document.getElementById('addClassButton'),
@@ -1392,9 +1391,11 @@ function renderFilters() {
   }
 
   const allActive = view.childFilter === 'all';
-  const chips = [
-    `<button class="chip${allActive ? ' is-active' : ''}" type="button" data-action="show-all" aria-pressed="${allActive}">Todos</button>`,
-  ];
+  const chips = allActive
+    ? [
+        `<button class="chip is-active" type="button" data-action="show-all" aria-pressed="true">Todos</button>`,
+      ]
+    : [];
 
   state.children.forEach((child) => {
     const active = view.childFilter === child.id;
@@ -1482,10 +1483,6 @@ function renderChildDetail(summary, childId) {
   const lessons = getClassesForMonthChild(state, view.month, childId);
 
   els.detailTitle.textContent = `Clases de ${child.name}`;
-  els.detailMeta.textContent =
-    entry && entry.lessonCount > 0
-      ? `${pluralize(entry.lessonCount, 'clase', 'clases')} · ${formatHours(entry.hours)}`
-      : 'Sin clases';
 
   const paid = Boolean(entry && entry.paid);
   const hasLessons = Boolean(entry && entry.lessonCount > 0);

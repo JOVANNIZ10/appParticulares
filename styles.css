@@ -676,13 +676,6 @@ a {
   letter-spacing: -0.02em;
 }
 
-.section-meta {
-  color: var(--muted);
-  font-size: 0.78rem;
-  font-weight: 500;
-  white-space: nowrap;
-}
-
 .chip-scroller {
   display: flex;
   gap: 8px;
