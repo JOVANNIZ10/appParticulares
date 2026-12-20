@@ -114,16 +114,8 @@
   }
 
   function goHome() {
-    const backButton = document.querySelector(
-      '#childDetailSection:not([hidden]) [data-action="show-all"]',
-    );
-
-    if (backButton) {
-      backButton.click();
-    } else {
-      const allChip = document.querySelector('#childFilters [data-action="show-all"]');
-      if (allChip && !allChip.classList.contains('is-active')) allChip.click();
-    }
+    const allChip = document.querySelector('#childFilters [data-action="show-all"]');
+    if (allChip && !allChip.classList.contains('is-active')) allChip.click();
 
     window.scrollTo({ top: 0, behavior: 'smooth' });
     setActive('home');

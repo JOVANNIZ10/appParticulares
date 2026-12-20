@@ -902,27 +902,6 @@ a {
   white-space: nowrap;
 }
 
-.back-to-all {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  height: 30px;
-  padding: 0 9px 0 6px;
-  flex: none;
-  border: 1px solid var(--glass-border-soft);
-  border-radius: 999px;
-  background: var(--chip-bg);
-  box-shadow: var(--glass-inner-soft);
-  color: var(--muted-strong);
-  font-size: 0.72rem;
-  font-weight: 700;
-}
-
-.back-to-all .icon {
-  width: 15px;
-  height: 15px;
-}
-
 .student-detail {
   position: relative;
   overflow: hidden;

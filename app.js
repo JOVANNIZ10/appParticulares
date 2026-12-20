@@ -1391,11 +1391,9 @@ function renderFilters() {
   }
 
   const allActive = view.childFilter === 'all';
-  const chips = allActive
-    ? [
-        `<button class="chip is-active" type="button" data-action="show-all" aria-pressed="true">Todos</button>`,
-      ]
-    : [];
+  const chips = [
+    `<button class="chip${allActive ? ' is-active' : ''}" type="button" data-action="show-all" aria-pressed="${allActive}">Todos</button>`,
+  ];
 
   state.children.forEach((child) => {
     const active = view.childFilter === child.id;
@@ -1888,13 +1886,10 @@ function handleActionClick(event) {
 
   switch (action) {
     case 'show-all':
-      selectChildFilter('all', actionElement.classList.contains('chip') ? 'chip' : 'back');
+      selectChildFilter('all');
       break;
     case 'filter-child':
-      selectChildFilter(
-        childId,
-        actionElement.classList.contains('student-open') ? 'row' : 'chip',
-      );
+      selectChildFilter(childId);
       break;
     case 'add-class':
       openClassDialog();
@@ -1932,25 +1927,18 @@ function handleActionClick(event) {
   }
 }
 
-function selectChildFilter(childId, focusTarget = 'chip') {
+function selectChildFilter(childId) {
   if (childId !== 'all' && !findChild(childId)) return;
   view.childFilter = childId;
   render();
 
   window.requestAnimationFrame(() => {
-    let target = null;
-    if (focusTarget === 'row') {
-      target = els.childDetailSection.querySelector('.back-to-all');
-    } else if (childId === 'all') {
-      target = els.childFilters.querySelector('[data-action="show-all"]');
-    } else {
-      target = Array.from(els.childFilters.querySelectorAll('[data-action="filter-child"]')).find(
-        (button) => button.dataset.childId === childId,
-      );
-    }
-    if (focusTarget === 'back') {
-      target = els.childFilters.querySelector('[data-action="show-all"]');
-    }
+    const target =
+      childId === 'all'
+        ? els.childFilters.querySelector('[data-action="show-all"]')
+        : Array.from(els.childFilters.querySelectorAll('[data-action="filter-child"]')).find(
+            (button) => button.dataset.childId === childId,
+          );
     if (target) target.focus({ preventScroll: true });
   });
 }
