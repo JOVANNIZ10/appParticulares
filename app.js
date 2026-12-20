@@ -1267,7 +1267,6 @@ function cacheElements() {
     overviewSection: document.getElementById('overviewSection'),
     overviewMeta: document.getElementById('overviewMeta'),
     childrenList: document.getElementById('childrenList'),
-    withoutClasses: document.getElementById('withoutClasses'),
     childDetailSection: document.getElementById('childDetailSection'),
     detailTitle: document.getElementById('detailTitle'),
     detailMeta: document.getElementById('detailMeta'),
@@ -1439,7 +1438,6 @@ function renderOverview(summary) {
       actionLabel: 'Añadir primer alumno',
       actionIcon: 'i-plus',
     });
-    els.withoutClasses.hidden = true;
     return;
   }
 
@@ -1457,22 +1455,10 @@ function renderOverview(summary) {
       actionLabel: 'Añadir clase',
       actionIcon: 'i-plus',
     });
-    els.withoutClasses.hidden = true;
     return;
   }
 
   els.childrenList.innerHTML = summary.activeChildren.map(studentRowMarkup).join('');
-
-  const activeIds = new Set(summary.activeChildren.map((entry) => entry.childId));
-  const withoutClasses = state.children.filter((child) => !activeIds.has(child.id));
-  if (withoutClasses.length > 0) {
-    els.withoutClasses.hidden = false;
-    els.withoutClasses.innerHTML = `<strong>Sin clases este mes:</strong> ${withoutClasses
-      .map((child) => escapeHtml(child.name))
-      .join(', ')}`;
-  } else {
-    els.withoutClasses.hidden = true;
-  }
 }
 
 function studentRowMarkup(entry) {
