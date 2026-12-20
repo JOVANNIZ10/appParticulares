@@ -1262,10 +1262,8 @@ function cacheElements() {
     monthPending: document.getElementById('monthPending'),
     monthPaid: document.getElementById('monthPaid'),
     filtersSection: document.getElementById('filtersSection'),
-    filtersHint: document.getElementById('filtersHint'),
     childFilters: document.getElementById('childFilters'),
     overviewSection: document.getElementById('overviewSection'),
-    overviewMeta: document.getElementById('overviewMeta'),
     childrenList: document.getElementById('childrenList'),
     childDetailSection: document.getElementById('childDetailSection'),
     detailTitle: document.getElementById('detailTitle'),
@@ -1387,9 +1385,6 @@ function renderHero(summary) {
 
 function renderFilters() {
   els.filtersSection.hidden = state.children.length === 0;
-  els.filtersHint.textContent = state.children.length
-    ? pluralize(state.children.length, 'alumno', 'alumnos')
-    : '';
 
   if (state.children.length === 0) {
     els.childFilters.innerHTML = '';
@@ -1426,10 +1421,7 @@ function renderMainSections(summary) {
 }
 
 function renderOverview(summary) {
-  const totalChildren = state.children.length;
-
-  if (totalChildren === 0) {
-    els.overviewMeta.textContent = '';
+  if (state.children.length === 0) {
     els.childrenList.innerHTML = emptyStateMarkup({
       icon: 'i-users',
       title: 'Empieza añadiendo un alumno',
@@ -1440,11 +1432,6 @@ function renderOverview(summary) {
     });
     return;
   }
-
-  els.overviewMeta.textContent =
-    summary.studentCount === totalChildren
-      ? pluralize(totalChildren, 'alumno', 'alumnos')
-      : `${summary.studentCount} de ${totalChildren} con clases`;
 
   if (summary.activeChildren.length === 0) {
     els.childrenList.innerHTML = emptyStateMarkup({
