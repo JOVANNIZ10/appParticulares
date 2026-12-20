@@ -14,12 +14,20 @@
   width: min(calc(100% - 32px), 480px);
   height: 76px;
   padding: 0 4px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--glass-border-soft);
   border-radius: var(--bottom-nav-radius, 38px);
-  background: var(--surface);
-  box-shadow: var(--glass-inner), var(--shadow-float);
+  background: var(--glass-tint-strong);
+  box-shadow: var(--glass-inner), var(--glass-shadow);
   transform: translateX(-50%);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
   -webkit-tap-highlight-color: transparent;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .bottom-nav {
+    background: var(--glass-panel-fallback);
+  }
 }
 
 .bottom-nav__item,
@@ -84,7 +92,7 @@
   border-radius: 50%;
   background: var(--primary);
   color: var(--on-primary);
-  box-shadow: 0 5px 14px -7px rgba(23, 26, 25, 0.5);
+  box-shadow: 0 5px 14px -7px rgba(0, 0, 0, 0.65);
   transition:
     transform 180ms ease,
     background-color 180ms ease;

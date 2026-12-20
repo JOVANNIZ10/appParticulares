@@ -1406,7 +1406,6 @@ function renderFilters() {
     const active = view.childFilter === child.id;
     chips.push(`
       <button class="chip${active ? ' is-active' : ''}" type="button" data-action="filter-child" data-child-id="${escapeHtml(child.id)}" aria-pressed="${active}">
-        <span class="chip-dot chip-dot--${avatarTone(child.id)}" aria-hidden="true"></span>
         ${escapeHtml(child.name)}
       </button>
     `);
